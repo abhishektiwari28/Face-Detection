@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection & Age Estimation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-user-check"></i> Face Detection & Age Estimation</h1>
+            <p>Advanced AI-powered face detection with real-time age estimation</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="camera">
+                <i class="fas fa-video"></i>
+                <span>Live Camera</span>
+            </button>
+            <button class="mode-btn" data-mode="image">
+                <i class="fas fa-image"></i>
+                <span>Upload Image</span>
+            </button>
+        </div>
+
+        <!-- Camera Mode -->
+        <div id="camera-mode" class="mode-content active">
+            <div class="camera-container">
+                <div class="video-wrapper">
+                    <img id="camera-feed" src="" alt="Camera Feed" style="display: none;">
+                    <div class="camera-placeholder">
+                        <i class="fas fa-camera"></i>
+                        <p>Click "Start Camera" to begin face detection</p>
+                    </div>
+                </div>
+                <div class="camera-controls">
+                    <button id="start-camera" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Camera
+                    </button>
+                    <button id="stop-camera" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-stop"></i> Stop Camera
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Mode -->
+        <div id="image-mode" class="mode-content">
+            <div class="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop an image here or click to select</p>
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                </div>
+                <div class="image-result" id="image-result" style="display: none;">
+                    <img id="processed-image" src="" alt="Processed Image">
+                    <div class="result-info" id="result-info"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-eye"></i>
+                <h3>Real-time Detection</h3>
+                <p>Instant face detection with live camera feed</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-brain"></i>
+                <h3>AI Age Estimation</h3>
+                <p>Advanced algorithms estimate age ranges accurately</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Responsive Design</h3>
+                <p>Works perfectly on desktop and mobile devices</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
